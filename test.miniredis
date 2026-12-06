@@ -1,0 +1,8 @@
+SET name boka
+EXIST name
+DELETE name
+EXIST name
+SET num 12
+EXIST num
+INCREMENT num
+GET num
