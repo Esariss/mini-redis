@@ -11,9 +11,29 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c89774f4-b2e2-4eb9-9161-db642600230e" name="Changes" comment="refactor parser">
+    <list default="true" id="c89774f4-b2e2-4eb9-9161-db642600230e" name="Changes" comment="end to make mini_redis v 0.0.1">
+      <change afterPath="$PROJECT_DIR$/src/frontend/ast/binary_command.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/ast/mod.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/ast/statement.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/ast/unary_command.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/lexer.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/mod.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/parser.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/token.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/frontend/token_type.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/lexer.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dbnavigator.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dbnavigator.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/mini_redis.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mini_redis.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TCP_server.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/TCP_server.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/parser.rs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/commands.rs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/commands.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/parser.rs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/parser.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,7 +55,7 @@
       </mcp-server-settings>
     </assistant-settings>
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:test" />
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -68,61 +88,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0005726733150546" />
-      <entry key="MS500" value="1.2246950349046215" />
-      <entry key="S2" value="1.8018287553567345" />
-      <entry key="S5" value="3.0911126755713054" />
-      <entry key="S10" value="5.069914933092345" />
-      <entry key="S30" value="8.285309970968335" />
-      <entry key="S60" value="10.409855602802459" />
-      <entry key="M2" value="14.776523942664065" />
-      <entry key="M5" value="31.19118504907431" />
-      <entry key="M10" value="56.12949464397216" />
-      <entry key="M15" value="76.09587021419458" />
-      <entry key="M30" value="128.5008388033932" />
-      <entry key="H1" value="235.55541463889693" />
-      <entry key="H2" value="472.29970817533274" />
-      <entry key="H4" value="868.0389395803869" />
-      <entry key="D1" value="1734.1957750391016" />
-      <entry key="W1" value="1985.7453520910583" />
+      <entry key="MS100" value="1.0001218421511653" />
+      <entry key="MS500" value="1.238682506478982" />
+      <entry key="S2" value="2.1589361656407067" />
+      <entry key="S5" value="2.608614106850855" />
+      <entry key="S10" value="2.8857371382853554" />
+      <entry key="S30" value="4.62120199358453" />
+      <entry key="S60" value="7.507515288177421" />
+      <entry key="M2" value="12.810309587429936" />
+      <entry key="M5" value="32.760402208320826" />
+      <entry key="M10" value="72.199009282238" />
+      <entry key="M15" value="111.13103591458426" />
+      <entry key="M30" value="202.90216765803922" />
+      <entry key="H1" value="327.5225115842357" />
+      <entry key="H2" value="594.3946295267393" />
+      <entry key="H4" value="1162.8609208983178" />
+      <entry key="D1" value="3079.7195817812285" />
+      <entry key="W1" value="3825.3094172053598" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="5.81968051752278E-126" />
-      <entry key="S2" value="4.912417514695681E-32" />
-      <entry key="S5" value="3.1001154015746477E-13" />
-      <entry key="S10" value="7.257100603857595E-7" />
-      <entry key="S30" value="0.029137583263660394" />
-      <entry key="S60" value="0.528491156412516" />
-      <entry key="M2" value="2.387881090563992" />
-      <entry key="M5" value="6.3480182158672855" />
-      <entry key="M10" value="9.265120452804675" />
-      <entry key="M15" value="10.796961585591696" />
-      <entry key="M30" value="13.616737278629703" />
-      <entry key="H1" value="18.94012659289279" />
-      <entry key="H2" value="32.10354710923618" />
-      <entry key="H4" value="54.38386467113077" />
-      <entry key="D1" value="102.54851969232551" />
-      <entry key="W1" value="116.44705245182318" />
+      <entry key="MS100" value="4.2195807464586694E-263" />
+      <entry key="MS500" value="3.665669220685092E-53" />
+      <entry key="S2" value="1.1822759045586405E-13" />
+      <entry key="S5" value="1.0121901469392476E-5" />
+      <entry key="S10" value="0.004491713438113792" />
+      <entry key="S30" value="0.26894112486982413" />
+      <entry key="S60" value="0.8353849461634733" />
+      <entry key="M2" value="1.6823153335304422" />
+      <entry key="M5" value="3.374383968537357" />
+      <entry key="M10" value="6.514315434165456" />
+      <entry key="M15" value="10.105035879075285" />
+      <entry key="M30" value="19.382740370316956" />
+      <entry key="H1" value="31.080869997962814" />
+      <entry key="H2" value="50.28340791532952" />
+      <entry key="H4" value="86.425530425268" />
+      <entry key="D1" value="200.97643965844034" />
+      <entry key="W1" value="244.47905588995437" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.920740816584492" />
-      <entry key="MS500" value="1.2066450284560912" />
-      <entry key="S2" value="1.7957395083550252" />
-      <entry key="S5" value="3.078964662888638" />
-      <entry key="S10" value="5.052063705583161" />
-      <entry key="S30" value="8.298577491507741" />
-      <entry key="S60" value="10.909524068907405" />
-      <entry key="M2" value="17.11571531779167" />
-      <entry key="M5" value="37.487506143682765" />
-      <entry key="M10" value="65.3545609453721" />
-      <entry key="M15" value="86.860201292406" />
-      <entry key="M30" value="142.0935721480967" />
-      <entry key="H1" value="254.4744914037317" />
-      <entry key="H2" value="504.3822653388063" />
-      <entry key="H4" value="922.4036959538398" />
-      <entry key="D1" value="1836.7380152422168" />
-      <entry key="W1" value="2102.191379822789" />
+      <entry key="MS100" value="0.006758782614935483" />
+      <entry key="MS500" value="0.4816387697425449" />
+      <entry key="S2" value="1.729008555547744" />
+      <entry key="S5" value="2.388704523682453" />
+      <entry key="S10" value="2.762578021709652" />
+      <entry key="S30" value="4.795985033852459" />
+      <entry key="S60" value="8.255222559484578" />
+      <entry key="M2" value="14.419811215071352" />
+      <entry key="M5" value="36.07503138120869" />
+      <entry key="M10" value="78.64831765799426" />
+      <entry key="M15" value="121.1675671720976" />
+      <entry key="M30" value="222.22142587468366" />
+      <entry key="H1" value="358.5550258758855" />
+      <entry key="H2" value="644.6415752253943" />
+      <entry key="H4" value="1249.2567104488473" />
+      <entry key="D1" value="3280.6845927054974" />
+      <entry key="W1" value="4069.7864771211134" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -141,11 +161,14 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Cargo.Expand mini_redis::frontend::token_type.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Expand mini_redis::lib.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Run.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Test commands::tests.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Test parser::tests.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Test storage::tests.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Test test::test_command_key_value.executor&quot;: &quot;Debug&quot;,
+    &quot;Cargo.Test test::test_should_err.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Test tests::clear.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Test tests::does_exist.executor&quot;: &quot;Run&quot;,
     &quot;Cargo.Test tests::get_all_keys.executor&quot;: &quot;Run&quot;,
@@ -181,7 +204,24 @@
       <recent name="D:\users\Boris\RustroverProjects\mini_redis\src" />
     </key>
   </component>
-  <component name="RunManager" selected="Cargo.Run">
+  <component name="RunManager" selected="Cargo.Test test::test_should_err">
+    <configuration name="Expand mini_redis::frontend::token_type" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="command" value="expand --lib --color=always --theme=Dracula --tests frontend::token_type" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Run" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
       <option name="buildProfileId" value="dev" />
       <option name="command" value="run --package mini_redis --bin mini_redis" />
@@ -217,8 +257,9 @@
         <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Test tests::test_parser_validator_not_past2" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
-      <option name="command" value="test --package mini_redis --test parser -- tests::test_parser_validator_not_past2 --exact" />
+    <configuration name="Test test::test_command_key_value" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="buildProfileId" value="test" />
+      <option name="command" value="test --package mini_redis --test lexer -- test::test_command_key_value --exact" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
       <envs />
       <option name="emulateTerminal" value="true" />
@@ -234,25 +275,8 @@
         <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Test tests::test_parsing" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
-      <option name="command" value="test --package mini_redis --test parser -- tests::test_parsing --exact" />
-      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
-      <envs />
-      <option name="emulateTerminal" value="true" />
-      <option name="channel" value="DEFAULT" />
-      <option name="requiredFeatures" value="true" />
-      <option name="allFeatures" value="false" />
-      <option name="withSudo" value="false" />
-      <option name="buildTarget" value="REMOTE" />
-      <option name="backtrace" value="SHORT" />
-      <option name="isRedirectInput" value="false" />
-      <option name="redirectInputPath" value="" />
-      <method v="2">
-        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Test tests::test_parsing_must_error" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
-      <option name="command" value="test --package mini_redis --test parser -- tests::test_parsing_must_error --exact" />
+    <configuration name="Test test::test_should_err" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="command" value="test --package mini_redis --test lexer -- test::test_should_err --exact" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
       <envs />
       <option name="emulateTerminal" value="true" />
@@ -287,11 +311,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Cargo.Test test::test_should_err" />
+        <item itemvalue="Cargo.Test test::test_command_key_value" />
+        <item itemvalue="Cargo.Expand mini_redis::frontend::token_type" />
         <item itemvalue="Cargo.Test commands::tests" />
         <item itemvalue="Cargo.Test tests::test_parsing_must_error_2" />
-        <item itemvalue="Cargo.Test tests::test_parsing_must_error" />
-        <item itemvalue="Cargo.Test tests::test_parsing" />
-        <item itemvalue="Cargo.Test tests::test_parser_validator_not_past2" />
       </list>
     </recent_temporary>
   </component>
@@ -330,7 +354,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796651061032</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="end to make mini_redis v 0.0.1">
+      <option name="closed" value="true" />
+      <created>1797146432760</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1797146432760</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -339,6 +371,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="init" />
     <MESSAGE value="refactor parser" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor parser" />
+    <MESSAGE value="end to make mini_redis v 0.0.1" />
+    <option name="LAST_COMMIT_MESSAGE" value="end to make mini_redis v 0.0.1" />
   </component>
 </project>
