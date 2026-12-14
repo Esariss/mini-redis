@@ -1,15 +1,17 @@
-pub enum Response<'a> {
+pub enum Response {
     Success,
-    Value(&'a str),
-    Error(&'a str),
+    Value(String),
+    Error(String),
+    Null
 }
 
-impl<'a> Response<'a> {
+impl<'a> Response{
     pub fn output(&self) -> () {
         match self {
-            Response::Success => println!("succes"),
+            Response::Success => println!("success"),
             Response::Value(val) => println!("{}", val),
             Response::Error(err) => println!("{}", err),
+            Response::Null => println!("null"),
         }
     }
 }

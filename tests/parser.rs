@@ -5,8 +5,8 @@ mod tests {
     use mini_redis::frontend::token::Token;
     use mini_redis::frontend::token_type::TokenType;
 
-    fn token<'a>(token_type: &'a TokenType, pose: usize, text: &'a str) -> Token<'a> {
-        Token::new(token_type, pose, text)
+    fn token<'a>(token_type: &'a TokenType, pos: usize, text: &'a str) -> Token<'a> {
+        Token::new(token_type, pos, text)
     }
 
     #[test]
@@ -18,7 +18,7 @@ mod tests {
         let result = parser.parse_code();
 
         assert!(result.is_ok());
-        assert_eq!(parser.pose, 0);
+        assert_eq!(parser.pos, 0);
     }
 
     #[test]
@@ -34,7 +34,7 @@ mod tests {
         let result = parser.parse_code();
 
         assert!(result.is_ok());
-        assert_eq!(parser.pose, 2);
+        assert_eq!(parser.pos, 2);
     }
 
     #[test]
@@ -86,6 +86,6 @@ mod tests {
         let mut parser = Parser::new(refs);
 
         assert!(parser.parse_code().is_ok());
-        assert_eq!(parser.pose, 4);
+        assert_eq!(parser.pos, 4);
     }
 }
