@@ -49,8 +49,7 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_expression(&mut self) -> Result<ExpressionNode<'a>, String> {
-        let command = self.parse_command()?;
-        todo!();
+        Ok(self.parse_command()?)
     }
     fn parse_command(&mut self) -> Result<ExpressionNode<'a>, String> {
         let command_require = self.require_token(&TOKEN_TYPE_LIST[0..7])?;
