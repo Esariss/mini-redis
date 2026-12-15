@@ -2,16 +2,16 @@ pub enum Response {
     Success,
     Value(String),
     Error(String),
-    Null
+    Null,
 }
 
-impl<'a> Response{
-    pub fn output(&self) -> () {
+impl<'a> Response {
+    pub fn output(&self) -> String {
         match self {
-            Response::Success => println!("success"),
-            Response::Value(val) => println!("{}", val),
-            Response::Error(err) => println!("{}", err),
-            Response::Null => println!("null"),
+            Response::Success => "success".to_string(),
+            Response::Value(val) => format!("{}", val),
+            Response::Error(err) => format!("{}", err),
+            Response::Null => "null".to_string(),
         }
     }
 }

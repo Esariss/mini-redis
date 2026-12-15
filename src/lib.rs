@@ -4,3 +4,4 @@ pub mod redis_virtual_machine; // звучит пафасно, на деле х�
 pub mod storage;
 pub mod tcp_server; 
 pub mod response;
+pub mod run;
