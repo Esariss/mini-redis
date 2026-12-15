@@ -50,17 +50,19 @@ impl<'a> Server<'a> {
       match responses {
         Ok(responses) => {
           for response in responses.iter() {
-            let mess = response.output();
-            let bytes = mess.into_bytes();
-            stream.write_all(&bytes)?;
+            let message = response.output();
+
+            stream.write_all(message.as_bytes())?;
+            stream.write_all(b"\n")?;
           }
+
+          stream.write_all(b"END\n")?;
         }
         Err(err) => {
           stream.write_all(err.as_bytes())?;
+          stream.write_all(b"\nEND\n")?;
         }
       }
-
-
     }
 
     Ok(())

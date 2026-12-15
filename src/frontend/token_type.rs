@@ -46,7 +46,7 @@ impl TokenType {
                 }
             },
             TokenType::Key => r"^[a-zA-Z][a-zA-Z0-9]*",
-            TokenType::Value => r"^[a-zA-Z][a-zA-Z0-9]*",
+            TokenType::Value => r"^(?:-[0-9]+|[a-zA-Z0-9]+)",
             TokenType::Space => r"^[\n\t\r ]+",
             TokenType::SemiColon => r"^;",
         }

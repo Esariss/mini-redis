@@ -7,6 +7,8 @@ def main():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client:
         client.connect((HOST, PORT))
 
+        reader = client.makefile("r", encoding="utf-8")
+
         while True:
             command = input("\n> ")
 
@@ -15,8 +17,16 @@ def main():
 
             client.sendall((command + "\n").encode("utf-8"))
 
-            response = client.recv(4096)
-            print(response.decode("utf-8"), end="")
+            while True:
+                response = reader.readline()
+
+                if not response:
+                    return
+
+                if response.strip() == "END":
+                    break
+
+                print(response, end="")
 
 if __name__ == "__main__":
     main()

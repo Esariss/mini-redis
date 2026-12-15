@@ -11,12 +11,14 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c89774f4-b2e2-4eb9-9161-db642600230e" name="Changes" comment="мини исправления со срезом константы">
+    <list default="true" id="c89774f4-b2e2-4eb9-9161-db642600230e" name="Changes" comment="виртуальная машина +- готова, остается все связать">
       <change beforePath="$PROJECT_DIR$/.idea/mini_redis.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mini_redis.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/redis_virtual_machine.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/redis_virtual_machine.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/response.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/response.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/parser.rs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/parser.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/python_client/client.py" beforeDir="false" afterPath="$PROJECT_DIR$/python_client/client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/frontend/token_type.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/token_type.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/tcp_server.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/tcp_server.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test.miniredis" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,61 +73,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0003118034868623" />
-      <entry key="S2" value="1.2020202409774314" />
-      <entry key="S5" value="1.7913399178522895" />
-      <entry key="S10" value="2.2558782980037786" />
-      <entry key="S30" value="2.712001914266125" />
-      <entry key="S60" value="2.859463143724767" />
-      <entry key="M2" value="3.3358265936825022" />
-      <entry key="M5" value="11.048766067287794" />
-      <entry key="M10" value="42.233778995631056" />
-      <entry key="M15" value="80.96197892192723" />
-      <entry key="M30" value="185.53273013920668" />
-      <entry key="H1" value="344.299529409003" />
-      <entry key="H2" value="620.0129986796262" />
-      <entry key="H4" value="1176.9524161367542" />
-      <entry key="D1" value="3355.0979600986175" />
-      <entry key="W1" value="4297.703931910107" />
+      <entry key="MS100" value="1.1948014412959855" />
+      <entry key="MS500" value="2.5891939434274605" />
+      <entry key="S2" value="5.544033987137879" />
+      <entry key="S5" value="7.597455401705013" />
+      <entry key="S10" value="8.651837977965844" />
+      <entry key="S30" value="9.512257151992872" />
+      <entry key="S60" value="9.751144583352529" />
+      <entry key="M2" value="9.91147076099533" />
+      <entry key="M5" value="11.415436985380389" />
+      <entry key="M10" value="19.756663619443348" />
+      <entry key="M15" value="32.58706975382129" />
+      <entry key="M30" value="88.73364919484835" />
+      <entry key="H1" value="225.83183850558817" />
+      <entry key="H2" value="500.022633789379" />
+      <entry key="H4" value="1055.7651466387654" />
+      <entry key="D1" value="3342.022465967222" />
+      <entry key="W1" value="4373.521261442243" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.1872032173116987E-88" />
-      <entry key="S5" value="1.2653635826716173E-35" />
-      <entry key="S10" value="5.0013558683326686E-18" />
-      <entry key="S30" value="2.797141507665404E-6" />
-      <entry key="S60" value="0.002893038703900054" />
-      <entry key="M2" value="0.11843985838150033" />
-      <entry key="M5" value="1.426312319505169" />
-      <entry key="M10" value="5.0126413966958205" />
-      <entry key="M15" value="9.299828480731922" />
-      <entry key="M30" value="20.543254779636996" />
-      <entry key="H1" value="36.53040360338784" />
-      <entry key="H2" value="60.581146781042314" />
-      <entry key="H4" value="100.79061055048997" />
-      <entry key="D1" value="237.9274154215215" />
-      <entry key="W1" value="294.6397516991471" />
+      <entry key="S2" value="1.2394077143652693E-283" />
+      <entry key="S5" value="6.875205408564419E-114" />
+      <entry key="S10" value="2.622062429405473E-57" />
+      <entry key="S30" value="1.389391718544807E-19" />
+      <entry key="S60" value="4.0365987271966193E-10" />
+      <entry key="M2" value="2.4955138707223964E-5" />
+      <entry key="M5" value="0.02109669120344276" />
+      <entry key="M10" value="0.24901617123127107" />
+      <entry key="M15" value="0.8406794048150049" />
+      <entry key="M30" value="5.2228246578542095" />
+      <entry key="H1" value="18.060250448102398" />
+      <entry key="H2" value="42.607203879356405" />
+      <entry key="H4" value="84.68922778026494" />
+      <entry key="D1" value="232.25852784272763" />
+      <entry key="W1" value="295.2651401651089" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.42928271821887687" />
-      <entry key="MS500" value="0.8447061459494253" />
-      <entry key="S2" value="1.15904285869092" />
-      <entry key="S5" value="1.7718418001636542" />
-      <entry key="S10" value="2.2452223269223546" />
-      <entry key="S30" value="2.7081523484515206" />
-      <entry key="S60" value="2.860286551575545" />
-      <entry key="M2" value="3.4511855652424557" />
-      <entry key="M5" value="12.464285515425221" />
-      <entry key="M10" value="47.22600351080199" />
-      <entry key="M15" value="90.2346170490897" />
-      <entry key="M30" value="206.04212268915762" />
-      <entry key="H1" value="380.795543284585" />
-      <entry key="H2" value="680.56209590322" />
-      <entry key="H4" value="1277.714168099499" />
-      <entry key="D1" value="3593.0128948811207" />
-      <entry key="W1" value="4592.3414328683875" />
+      <entry key="MS100" value="1.1722912291391987" />
+      <entry key="MS500" value="2.5482676238261837" />
+      <entry key="S2" value="5.524351482451349" />
+      <entry key="S5" value="7.588128699879669" />
+      <entry key="S10" value="8.64686346862837" />
+      <entry key="S30" value="9.5105205835368" />
+      <entry key="S60" value="9.750265752661798" />
+      <entry key="M2" value="9.911047817499595" />
+      <entry key="M5" value="11.436246862580967" />
+      <entry key="M10" value="20.00503351904155" />
+      <entry key="M15" value="33.4259985958396" />
+      <entry key="M30" value="93.94884341357162" />
+      <entry key="H1" value="243.87597270236" />
+      <entry key="H2" value="542.6079312408716" />
+      <entry key="H4" value="1140.4305149993793" />
+      <entry key="D1" value="3574.2688901160254" />
+      <entry key="W1" value="4668.784157905168" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -361,11 +363,22 @@
       <option name="project" value="LOCAL" />
       <updated>1797257350576</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="виртуальная машина +- готова, остается все связать">
+      <option name="closed" value="true" />
+      <created>1797264033991</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1797264033991</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.py" />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="init" />
@@ -373,6 +386,7 @@
     <MESSAGE value="end to make mini_redis v 0.0.1" />
     <MESSAGE value="писал парсер, сегодня уже заебался, завтра продолжу" />
     <MESSAGE value="мини исправления со срезом константы" />
-    <option name="LAST_COMMIT_MESSAGE" value="мини исправления со срезом константы" />
+    <MESSAGE value="виртуальная машина +- готова, остается все связать" />
+    <option name="LAST_COMMIT_MESSAGE" value="виртуальная машина +- готова, остается все связать" />
   </component>
 </project>
